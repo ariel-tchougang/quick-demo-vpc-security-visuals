@@ -1,0 +1,3 @@
+# Proposals and design notes never go into Git (they live in ~/.claude/demo-proposals/)
+PROPOSITIONS.md
+node_modules/

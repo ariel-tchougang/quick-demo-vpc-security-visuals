@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPC security, packet by packet</title>
+  <meta name="description" content="The Coffee Shop's VPC in 12 scenes: Availability Zones, internet and NAT gateways, route tables, network ACLs and security groups, packet by packet. Offline teaching animation, no AWS call.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    // Apply the theme before first paint, so night mode doesn't flash white.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('vpc-security.theme'); } catch (e) {}
+      var m = /[?&#]theme=(dark|light)/.exec(location.search + location.hash);
+      if (m) t = m[1];
+      if (!t) { try { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; } }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>This page needs JavaScript.</noscript>
+  <script src="assets/network.js"></script>
+  <script src="assets/scenes.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
