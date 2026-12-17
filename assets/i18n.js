@@ -400,7 +400,7 @@
     },
     sgChain: {
       title: { en: "Chain the security groups", fr: "Chaîner les groupes de sécurité" },
-      story: { en: "The database accepts 3306 from `10.0.10.0/23`, the two app subnets. Then someone launches a test VM in an app subnet and forgets it. Its IP is in the right range...", fr: "La base accepte le 3306 depuis `10.0.10.0/23`, les deux sous-réseaux appli. Puis quelqu'un lance une VM de test dans un sous-réseau appli et l'oublie. Son IP est dans la bonne plage..." },
+      story: { en: "The database accepts 3306 from `10.0.10.0/23`, the two app subnets. Then someone launches a test VM in an app subnet and forgets it. Its IP is in the right range... Send the packets, then switch the source to the security group `sg-app` and send them again.", fr: "La base accepte le 3306 depuis `10.0.10.0/23`, les deux sous-réseaux appli. Puis quelqu'un lance une VM de test dans un sous-réseau appli et l'oublie. Son IP est dans la bonne plage... Envoyez les paquets, puis passez la source sur le groupe de sécurité `sg-app` et renvoyez-les." },
       point: { en: "Reference a security group, not an address range: the rule follows the role of the instance, not where it happens to sit.", fr: "Référencez un groupe de sécurité, pas une plage d'adresses : la règle suit le rôle de l'instance, pas l'endroit où elle se trouve." },
       facts: [
         { en: "A rule's source can be another security group: it then allows the private IPs of the interfaces that carry that group.", fr: "La source d'une règle peut être un autre groupe de sécurité : elle autorise alors les IP privées des interfaces qui portent ce groupe." },

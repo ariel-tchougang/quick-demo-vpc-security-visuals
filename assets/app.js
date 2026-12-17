@@ -402,7 +402,7 @@
   function rulesCard(sc, res) {
     const base = NET.baseConfig();
     const hops = hitsOf(res);
-    const tables = sc.tables.map(id => (id.indexOf('acl-') === 0 ? naclTable(res.cfg, base, id, hops)
+    const tables = (sc.show || sc.tables).map(id => (id.indexOf('acl-') === 0 ? naclTable(res.cfg, base, id, hops)
       : id.indexOf('sg-') === 0 ? sgTable(res.cfg, base, id, hops) : rtTable(res.cfg, base, id, hops))).join('');
     return `<section class="card rules-card"><h2>${tr(I.UI.rules)}</h2>${app.ran === true ? `<p class="note">${tr(I.UI.usedByFlow)}</p>` : ''}${tables}</section>`;
   }
@@ -441,7 +441,7 @@
       <section class="point"><p>${md(tr(T.point))}</p></section>
       <div class="two">
         <section class="card facts"><h2>${tr(I.UI.facts)}</h2><ul>${T.facts.map(f => `<li>${md(tr(f))}</li>`).join('')}</ul></section>
-        <section class="card"><h2>${tr(I.UI.realCall)}</h2><pre class="code">${esc(sc.call)}</pre></section>
+        <section class="card"><h2>${tr(I.UI.realCall)}</h2><pre class="code">${esc(S.callOf(sc, res.state))}</pre></section>
       </div>
     </main>`;
   }

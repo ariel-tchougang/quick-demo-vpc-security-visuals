@@ -13,8 +13,24 @@ test('12 scenes, unique ids, every control has a default and an alternative', ()
   for (const sc of S.SCENES) {
     for (const c of sc.controls) assert.ok(c.values.length >= 2, `${sc.id}.${c.id}`);
     assert.ok(sc.focus.includes(sc.sel), sc.id);
-    assert.ok(sc.call && sc.call.indexOf('aws ') !== -1, sc.id);
+    for (const c of sc.controls) for (const v of c.values) {
+      const call = S.callOf(sc, { [c.id]: v });
+      assert.ok(typeof call === 'string' && call.indexOf('aws ') !== -1, `${sc.id}.${c.id}=${v}`);
+    }
+    if (!sc.controls.length) assert.ok(S.callOf(sc).indexOf('aws ') !== -1, sc.id);
   }
+});
+
+test('sgChain: the real call follows the source, and the rules card shows the whole chain', () => {
+  const sc = S.byId('sgChain');
+  assert.match(S.callOf(sc), /--cidr 10\.0\.10\.0\/23/);
+  assert.doesNotMatch(S.callOf(sc), /UserIdGroupPairs/);
+  assert.match(S.callOf(sc, { source: 'sg' }), /UserIdGroupPairs=\[\{GroupId=sg-app\}\]/);
+  assert.deepEqual(sc.show, ['sg-alb', 'sg-app', 'sg-db', 'acl-db']);
+  const cfg = S.configFor(sc, { source: 'sg' });
+  assert.equal(cfg.sgs['sg-app'].in[0].peer, 'sg-alb', 'sg-app accepts the ALB group');
+  assert.equal(cfg.sgs['sg-db'].in[0].peer, 'sg-app', 'sg-db accepts the app group');
+  assert.equal(S.configFor(sc).sgs['sg-db'].in[0].peer, '10.0.10.0/23');
 });
 
 test('the default state is the interesting case', () => {

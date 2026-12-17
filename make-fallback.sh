@@ -11,7 +11,7 @@ set -euo pipefail
 
 theme=light
 width=1366
-height=1500
+height=2100
 only=""
 
 usage() { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
@@ -90,7 +90,7 @@ wait_for() {
 # Each shot: <page>|<extra query>|<file name>
 shots=('menu||menu' 'plan||plan' 'az||az' 'igw||igw' 'nat||nat' 'routes||routes' 'naclProtect||naclProtect'
   'naclStateless||naclStateless' 'naclOrder||naclOrder' 'sgExpose||sgExpose' 'sgStateful||sgStateful'
-  'sgChain||sgChain' 'castle||castle')
+  'sgChain||sgChain' 'castle||castle' 'sgChain|&set=source:sg|sgChain-sg')
 failed=0
 
 for lang in en fr; do

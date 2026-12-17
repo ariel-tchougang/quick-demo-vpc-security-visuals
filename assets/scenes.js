@@ -153,8 +153,12 @@
       apply(cfg, s) { if (s.source === 'cidr') cfg.sgs['sg-db'].in = [sgRule('10.0.10.0/23', tcp(3306))]; },
       focus: ['order', 'rogue-db'],
       tables: ['sg-db', 'acl-db'],
+      // The rules card also shows the rest of the chain (sg-alb -> sg-app -> sg-db), unchanged.
+      show: ['sg-alb', 'sg-app', 'sg-db', 'acl-db'],
       sel: 'rogue-db',
-      call: 'aws ec2 authorize-security-group-ingress --group-id sg-db \\\n  --ip-permissions "IpProtocol=tcp,FromPort=3306,ToPort=3306,UserIdGroupPairs=[{GroupId=sg-app}]"',
+      call: s => (s.source === 'cidr'
+        ? '# Source = an address range: any interface with an IP in the app subnets gets in\naws ec2 authorize-security-group-ingress --group-id sg-db \\\n  --protocol tcp --port 3306 --cidr 10.0.10.0/23'
+        : '# Source = a security group: only interfaces that carry sg-app get in\naws ec2 authorize-security-group-ingress --group-id sg-db \\\n  --ip-permissions "IpProtocol=tcp,FromPort=3306,ToPort=3306,UserIdGroupPairs=[{GroupId=sg-app}]"'),
     },
     {
       id: 'castle', min: 4, star: false,
@@ -254,7 +258,12 @@
     return { walls: out, builtin: null, through: false };
   }
 
-  const API = { SCENES, LAYERS, byId, defaults, configFor, run, walls, wallOf, kindOf };
+  // The real call shown for a scene: a fixed string, or one that follows the controls.
+  function callOf(scene, state) {
+    return typeof scene.call === 'function' ? scene.call(Object.assign(defaults(scene), state || {})) : scene.call;
+  }
+
+  const API = { SCENES, LAYERS, byId, defaults, configFor, run, walls, wallOf, kindOf, callOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else global.SCENES = API;
 })(typeof window !== 'undefined' ? window : globalThis);

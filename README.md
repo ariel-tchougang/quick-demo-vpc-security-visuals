@@ -144,7 +144,7 @@ scene 8).
 ## Fallback
 
 The `fallback/en/` and `fallback/fr/` folders hold the menu and the 12 scenes, packets already sent,
-in their default state. To regenerate them (headless Chrome, Chromium or Edge):
+in their default state, plus scene 11 once fixed (`14-sgChain-sg.png`, source `sg-app`). To regenerate them (headless Chrome, Chromium or Edge):
 
 ```bash
 ./make-fallback.sh                    # Linux, macOS, Git Bash

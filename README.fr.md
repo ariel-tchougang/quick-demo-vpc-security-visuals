@@ -148,7 +148,7 @@ Ordre de coupe si le temps manque : la scène 12 (dites le message à voix haute
 ## Plan B
 
 Les dossiers `fallback/en/` et `fallback/fr/` contiennent le menu et les 12 scènes, paquets déjà
-envoyés, dans leur état par défaut. Pour les régénérer (Chrome, Chromium ou Edge sans interface) :
+envoyés, dans leur état par défaut, plus la scène 11 corrigée (`14-sgChain-sg.png`, source `sg-app`). Pour les régénérer (Chrome, Chromium ou Edge sans interface) :
 
 ```bash
 ./make-fallback.sh                    # Linux, macOS, Git Bash

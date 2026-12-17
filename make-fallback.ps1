@@ -6,7 +6,7 @@
 param(
   [ValidateSet('light', 'dark')] [string] $Theme = 'light',
   [int] $Width = 1366,
-  [int] $Height = 1500,
+  [int] $Height = 2100,
   [string[]] $Only = @()
 )
 
@@ -22,6 +22,8 @@ if (-not $browser) { throw 'Neither Edge nor Chrome found.' }
 # Each shot: page, extra query, file name (the page id is also the file name)
 $shots = @('menu', 'plan', 'az', 'igw', 'nat', 'routes', 'naclProtect', 'naclStateless', 'naclOrder',
   'sgExpose', 'sgStateful', 'sgChain', 'castle') | ForEach-Object { ,@($_, '', $_) }
+# The fixed scene 11, last so the numbers of the other shots don't move
+$shots += ,@('sgChain', '&set=source:sg', 'sgChain-sg')
 $page = 'file:///' + ((Join-Path $here 'index.html') -replace '\\', '/')
 $profile = Join-Path $env:TEMP 'vpc-security-headless'
 
